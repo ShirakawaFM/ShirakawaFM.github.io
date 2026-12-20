@@ -1,10 +1,10 @@
 <div align="center">
 
-<img src="assets/readme-banner.svg" alt="ShirakawaFM — independent developer" width="100%" />
+<img src=".github/media/cover.svg" width="100%" alt="ShirakawaFM · Code / Motion / Writing" />
 
-<img src="https://readme-typing-svg.vercel.app?font=Fira+Code&amp;weight=500&amp;size=20&amp;duration=3000&amp;pause=800&amp;color=F40C3F&amp;center=true&amp;vCenter=true&amp;width=780&amp;lines=Independent+developer;Browser+extensions+%26+motion;AI+video+workflows;Minecraft+modding;Quiet+tools%2C+minimal+permissions" alt="Independent developer / Browser extensions &amp; motion / AI video workflows / Minecraft modding" />
+**从浏览器扩展到音乐可视化，我在这里记录自己做的工具，也写下它们背后的设计取舍。**
 
-<br />
+[代表项目](#代表项目)　 · 　[最近写作](#最近写作)　 · 　[联系我](#联系我)
 
 <a href="https://shirakawafm.github.io"><img src="https://img.shields.io/badge/SITE-shirakawafm.github.io-F40C3F?style=for-the-badge&amp;logo=googlechrome&amp;logoColor=F2EFE7" alt="Website" /></a>
 <a href="mailto:shirakawafm@outlook.com"><img src="https://img.shields.io/badge/MAIL-shirakawafm%40outlook.com-0D1117?style=for-the-badge&amp;logo=maildotru&amp;logoColor=F2EFE7" alt="Email" /></a>
@@ -187,7 +187,7 @@ I care about quiet tools: fast, predictable, and honest about their limits. More
 
 <div align="center">
 
-<img src="assets/readme-footer.svg" alt="ShirakawaFM footer" width="100%" />
+<img src=".github/media/signature.svg" width="100%" alt="ShirakawaFM" />
 
 <sub>这个仓库托管 <a href="https://shirakawafm.github.io">shirakawafm.github.io</a> 的源码：手写 HTML / CSS / JS，无框架、无构建。站点说明见 <a href="https://shirakawafm.github.io/about/">关于页</a>，最近的动向见 <a href="https://shirakawafm.github.io/now/">现在</a>。</sub>
 
