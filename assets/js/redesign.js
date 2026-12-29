@@ -274,45 +274,65 @@
     const strips = $$('[data-binary]');
     if (!strips.length) return;
 
-    const bits = [];
+    // 每组 44 位共用一个文本节点，避免首页创建上千个独立的 span。
+    const groups = new Map();
+    const visible = new Set();
+    let timer = null;
+    const flip = () => {
+      const chunks = Array.from(visible).flatMap(strip => groups.get(strip));
+      if (!chunks.length) return;
+      for (let n = 0; n < 3; n += 1) {
+        const chunk = chunks[Math.floor(Math.random() * chunks.length)];
+        const digits = chunk.textContent;
+        const i = Math.floor(Math.random() * digits.length);
+        chunk.textContent = digits.slice(0, i) + (digits[i] === '0' ? '1' : '0') + digits.slice(i + 1);
+      }
+    };
+
+    const sync = () => {
+      if (reduced() || document.hidden || !visible.size) {
+        if (timer !== null) window.clearInterval(timer);
+        timer = null;
+      } else if (timer === null) {
+        timer = window.setInterval(flip, 150);
+      }
+    };
 
     strips.forEach((strip) => {
+      const chunks = [];
+      groups.set(strip, chunks);
       for (let rowIndex = 0; rowIndex < 3; rowIndex += 1) {
         const row = document.createElement('div');
         row.className = 'binary__row';
-
         for (let chunkIndex = 0; chunkIndex < 6; chunkIndex += 1) {
           const chunk = document.createElement('span');
           chunk.className = 'binary__code';
-
-          for (let bitIndex = 0; bitIndex < 44; bitIndex += 1) {
-            const bit = document.createElement('span');
-            bit.className = 'binary__bit';
-            bit.textContent = Math.random() < 0.5 ? '0' : '1';
-            bits.push(bit);
-            chunk.appendChild(bit);
-          }
-
+          chunk.textContent = Array.from({ length: 44 }, () => Math.random() < 0.5 ? '0' : '1').join('');
+          chunks.push(chunk);
           row.appendChild(chunk);
-
           const stripe = document.createElement('span');
           stripe.className = 'binary__stripe';
           row.appendChild(stripe);
         }
-
         strip.appendChild(row);
       }
     });
 
-    if (reduced() || !bits.length) return;
-
-    window.setInterval(() => {
-      if (document.hidden) return;
-      for (let index = 0; index < 3; index += 1) {
-        const bit = bits[Math.floor(Math.random() * bits.length)];
-        bit.textContent = bit.textContent === '0' ? '1' : '0';
-      }
-    }, 150);
+    if ('IntersectionObserver' in window) {
+      const view = new IntersectionObserver(entries => {
+        entries.forEach(({ target, isIntersecting }) => {
+          if (isIntersecting) visible.add(target);
+          else visible.delete(target);
+        });
+        sync();
+      });
+      strips.forEach(strip => view.observe(strip));
+    } else {
+      strips.forEach(strip => visible.add(strip));
+    }
+    document.addEventListener('visibilitychange', sync);
+    motionQuery.addEventListener?.('change', sync);
+    sync();
   }
 
   /* Wave field */
@@ -440,9 +460,12 @@
       else start();
     });
 
+    motionQuery.addEventListener?.('change', () => {
+      if (reduced()) stop();
+      else start();
+    });
     resize();
-    if (reduced()) draw(performance.now());
-    else start();
+    start();
   }
 
   /* Reveals */

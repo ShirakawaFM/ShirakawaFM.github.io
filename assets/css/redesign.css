@@ -1246,16 +1246,10 @@ html.has-cursor * {
 }
 
 .binary__code {
-  display: inline-flex;
-  gap: 0.5em;
   flex: none;
-  padding: 0 0.8rem;
-}
-
-.binary__bit {
-  display: inline-block;
-  min-width: 0.55em;
-  text-align: center;
+  /* 0.08em 字距 + 原来的 0.5em 间隔，末位不额外占宽。 */
+  letter-spacing: 0.58em;
+  padding: 0 calc(0.8rem - 0.5em) 0 0.8rem;
 }
 
 .binary__stripe {
