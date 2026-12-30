@@ -746,10 +746,14 @@
       field.style.top = '-1000px';
       field.style.opacity = '0';
       document.body.appendChild(field);
-      field.select();
-      const copied = document.execCommand('copy');
-      field.remove();
-      if (!copied) throw new Error('copy failed');
+      const previous = document.activeElement;
+      try {
+        field.select();
+        if (!document.execCommand('copy')) throw new Error('copy failed');
+      } finally {
+        field.remove();
+        previous?.focus({ preventScroll: true });
+      }
     };
 
     const feedback = (message) => {
@@ -764,17 +768,17 @@
       try {
         if (navigator.clipboard && window.isSecureContext) {
           await navigator.clipboard.writeText(EMAIL);
-        } else {
-          legacyCopy(EMAIL);
+          feedback('COPIED ✓');
+          return;
         }
+      } catch {
+        // The browser may deny clipboard permission.
+      }
+      try {
+        legacyCopy(EMAIL);
         feedback('COPIED ✓');
       } catch (error) {
-        try {
-          legacyCopy(EMAIL);
-          feedback('COPIED ✓');
-        } catch (fallbackError) {
-          feedback('COPY FAILED');
-        }
+        feedback('COPY FAILED');
       }
     });
   }
